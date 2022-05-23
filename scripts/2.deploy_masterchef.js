@@ -17,13 +17,15 @@ async function main() {
 
     const ganapTokenAddress = c.ganapTokenAddress
     const devAddress = c.devAddress
-    const treasuryAddress = c.devAddress
+    const treasuryAddress = c.treasuryAddress
     const ganapPerBlock = ethers.utils.parseEther(`${c.ganapPerBlock}`)
-    const startBlock = c.startBlock
+    const startTime = c.startTime
+    const endTime = c.endTime
+    const rewardManagerAddress = c.rewardManagerAddress
 
     // We get the contract to deploy
     const MasterChef = await hre.ethers.getContractFactory("MasterChef");
-    const masterchef = await MasterChef.deploy(ganapTokenAddress, devAddress, treasuryAddress, ganapPerBlock, startBlock);
+    const masterchef = await MasterChef.deploy(ganapTokenAddress, devAddress, treasuryAddress, ganapPerBlock, startTime, endTime, rewardManagerAddress);
 
     await masterchef.deployed();
     console.log("Masterchef Contract deployed to:", masterchef.address);
